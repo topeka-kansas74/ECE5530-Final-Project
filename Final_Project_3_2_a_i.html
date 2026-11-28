@@ -1,0 +1,518 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>Final Project - Section 3.1 parts a-i - Sam Bailey</title>
+<meta name="generator" content="MATLAB 25.2">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2026-11-28">
+<meta name="DC.source" content="Final_Project_3_2_a_i.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h1>Final Project - Section 3.1 parts a-i - Sam Bailey</h1>
+<!--introduction-->
+<!--/introduction-->
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">a)</a>
+</li>
+<li>
+<a href="#2">b)</a>
+</li>
+<li>
+<a href="#3">c)</a>
+</li>
+<li>
+<a href="#4">d)</a>
+</li>
+<li>
+<a href="#5">e)</a>
+</li>
+<li>
+<a href="#6">f)</a>
+</li>
+<li>
+<a href="#8">g)</a>
+</li>
+<li>
+<a href="#9">h)</a>
+</li>
+<li>
+<a href="#11">i)</a>
+</li>
+</ul>
+</div>
+<h2 id="1">a)</h2>
+<p>Read in the barcode</p>
+<pre class="codeinput">image = imread(<span class="string">'HP110v3.png'</span>);
+
+<span class="comment">% Get the middle row value by finding median and rounding if even number</span>
+middleRow = round(size(image,1)/2);
+
+<span class="comment">% Fill xn with just the middle row values</span>
+xn = double(image(middleRow,:));
+N = length(xn);
+</pre>
+<h2 id="2">b)</h2>
+<p>First difference FIR filter</p>
+<pre class="codeinput">
+<span class="comment">% Initialize empty filter output</span>
+y = zeros(1,N);
+
+<span class="comment">% Run the filter</span>
+<span class="keyword">for</span> n = 2:N
+    y(n) = xn(n) - xn(n-1);
+<span class="keyword">end</span>
+
+<span class="comment">% x and y stem plots with subplot</span>
+figure;
+subplot(2,1,1);
+stem(xn);
+title(<span class="string">'x(n)'</span>)
+xlabel(<span class="string">'n'</span>);
+ylabel(<span class="string">'x(n)'</span>);
+legend(<span class="string">'x(n)'</span>);
+
+
+subplot(2,1,2);
+stem(y);
+title(<span class="string">'y(n)'</span>)
+xlabel(<span class="string">'n'</span>);
+ylabel(<span class="string">'y(n)'</span>);
+legend(<span class="string">'y(n)'</span>);
+</pre>
+<img vspace="5" hspace="5" src="Final_Project_3_2_a_i_01.png" alt=""> <h2 id="3">c)</h2>
+<p>Set a threshhold variable to mess with and compare to the magnitude of y</p>
+<pre class="codeinput">thresh = 0.3;
+threshhold = thresh*max(abs(y));
+
+<span class="comment">% Empty array for filling with 1s and 0s</span>
+d = zeros(1,N);
+<span class="keyword">for</span> n = 1:N
+    <span class="keyword">if</span> abs(y(n)) &gt; threshhold
+        <span class="comment">% If the magintude of y exceeds the threshhold, fill a 1</span>
+        d(n) = 1;
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="comment">% Find gets the locations of detected edges where the 1s are</span>
+l = find(d);
+
+<span class="comment">% Plotting the stem plot of edge locations</span>
+figure;
+stem(l);
+title(<span class="string">'Detected edge locations'</span>);
+xlabel(<span class="string">'n'</span>);
+ylabel(<span class="string">'l(n)'</span>);
+</pre>
+<img vspace="5" hspace="5" src="Final_Project_3_2_a_i_02.png" alt=""> <h2 id="4">d)</h2>
+<p>Calculated successive differences between edge locations</p>
+<pre class="codeinput">delta_n = zeros(1,length(l)-1);
+<span class="keyword">for</span> n = 1:length(l)-1
+    delta_n(n) = l(n+1) - l(n);
+<span class="keyword">end</span>
+
+<span class="comment">% Plotting the stem plots of edge locations and differences between edge</span>
+<span class="comment">% locations</span>
+figure;
+subplot(2,1,1);
+stem(l);
+title(<span class="string">'Detected edge locations'</span>);
+xlabel(<span class="string">'n'</span>);
+ylabel(<span class="string">'l(n)'</span>);
+
+subplot(2,1,2);
+stem(delta_n);
+title(<span class="string">'Differences between edge locations'</span>);
+xlabel(<span class="string">'n'</span>);
+ylabel(<span class="string">'\Delta(n)'</span>);
+
+<span class="comment">% As you can see in the plot of delta_n, there are approximately 4</span>
+<span class="comment">% different heights that represent the differences between edge locations.</span>
+<span class="comment">%</span>
+<span class="comment">% Each distinct height represents a different barcode width because it's the</span>
+<span class="comment">% distance (difference) between each edge location. Therefore, there are 4</span>
+<span class="comment">% different barcode widths in this barcode.</span>
+</pre>
+<img vspace="5" hspace="5" src="Final_Project_3_2_a_i_03.png" alt=""> <h2 id="5">e)</h2>
+<pre class="codeinput">
+<span class="comment">% Okay, so the UPC barcode (12-digit barcode) is delimited by</span>
+<span class="comment">% black-white-black unit width at the front and end of the barcode, so we</span>
+<span class="comment">% have 6 basic width there.</span>
+<span class="comment">%</span>
+<span class="comment">% It also has a black-white-black-white-black unit width in the middle</span>
+<span class="comment">% between the 6th and 7th digits of the barcode, so we have an additional 5</span>
+<span class="comment">% basic width there.</span>
+<span class="comment">%</span>
+<span class="comment">% Each digit in the barcode adds to 7 unit width and we have 12 digits, so</span>
+<span class="comment">% we have 84 basic width for all of the digits themselves.</span>
+<span class="comment">%</span>
+<span class="comment">% Adding all of the basic widths together we get 6 + 5 + 84 = 95 basic</span>
+<span class="comment">% width for every UPC/12-digit barcode.</span>
+</pre>
+<h2 id="6">f)</h2>
+<pre class="codeinput">
+<span class="comment">% Hold a variable for the valid decode available</span>
+correct_decode = zeros(1,12);
+
+<span class="comment">% Try every window of 59 consecutive distances</span>
+<span class="keyword">for</span> startIndex = 1:length(delta_n)-58
+</pre>
+<pre class="codeinput">    distances = delta_n(startIndex:startIndex+58);
+
+<span class="comment">% Sum the total distances across the barcode</span>
+    totalDistance = 0;
+    <span class="keyword">for</span> j = 1:59
+        totalDistance = totalDistance + distances(j);
+    <span class="keyword">end</span>
+<span class="comment">% Find the basic width by dividing by 95 using part e logic.</span>
+    theta1 = totalDistance / 95;
+</pre>
+<h2 id="8">g)</h2>
+<p>Calculate the width of each barcode using the total distance of each width and the basic width and rounding.</p>
+<pre class="codeinput">    widths = zeros(1,59);
+    <span class="keyword">for</span> j = 1:59
+        widths(j) = round(distances(j) / theta1);
+    <span class="keyword">end</span>
+</pre>
+<h2 id="9">h)</h2>
+<p>Decode into digits using the decodeUPC builit in function as instructed.</p>
+<pre class="codeinput">    decoded = decodeUPC(widths);
+
+    validDecode = 1;
+    <span class="keyword">for</span> k = 1:12;
+        <span class="comment">% If there isn't a valid decode for a digit, decodeUPC throws a -1</span>
+        <span class="comment">% in, so we can check if the decode is valid by checking if any of</span>
+        <span class="comment">% the 12 digits have a -1.</span>
+        <span class="keyword">if</span> decoded(k) == -1;
+            validDecode = 0;
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+
+<span class="comment">% If the decode is valid, assign the valid decode to a new variable to show</span>
+    <span class="keyword">if</span> validDecode == 1
+        correct_decode = decoded;
+    <span class="keyword">end</span>
+</pre>
+<pre class="codeoutput">
+ssbeg =
+
+     2     4     2
+
+</pre>
+<pre class="codeoutput">
+ssbeg =
+
+     4     2     2
+
+</pre>
+<pre class="codeoutput">
+ssbeg =
+
+     2     2     1
+
+</pre>
+<pre class="codeoutput">
+ssbeg =
+
+     2     1     1
+
+</pre>
+<pre class="codeoutput">
+ssbeg =
+
+     1     1     1
+
+</pre>
+<pre class="codeoutput">
+ssbeg =
+
+     1     1     1
+
+</pre>
+<pre class="codeoutput">
+ssbeg =
+
+     1     1     2
+
+</pre>
+<pre class="codeoutput">
+ssbeg =
+
+     1     2     1
+
+</pre>
+<pre class="codeoutput">
+ssbeg =
+
+     2     1     3
+
+</pre>
+<pre class="codeinput">
+<span class="keyword">end</span>
+</pre>
+<h2 id="11">i)</h2>
+<p>Show the valid decode</p>
+<pre class="codeinput">    correct_decode
+<span class="comment">% The image has the number 8 82780 45016 5, so we should be good.</span>
+
+<span class="comment">% Show the basic width after the for-loop</span>
+    theta1
+</pre>
+<pre class="codeoutput">
+correct_decode =
+
+     8     8     2     7     8     0     4     5     0     1     6     5
+
+
+theta1 =
+
+    8.3789
+
+</pre>
+<p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2025b</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% Final Project - Section 3.1 parts a-i - Sam Bailey
+
+%% a)
+% Read in the barcode
+image = imread('HP110v3.png');
+
+% Get the middle row value by finding median and rounding if even number
+middleRow = round(size(image,1)/2);
+
+% Fill xn with just the middle row values
+xn = double(image(middleRow,:));
+N = length(xn);
+
+%% b)
+% First difference FIR filter
+
+% Initialize empty filter output
+y = zeros(1,N);
+
+% Run the filter
+for n = 2:N
+    y(n) = xn(n) - xn(n-1);
+end
+
+% x and y stem plots with subplot
+figure;
+subplot(2,1,1);
+stem(xn);
+title('x(n)')
+xlabel('n'); 
+ylabel('x(n)');
+legend('x(n)');
+
+
+subplot(2,1,2);
+stem(y);
+title('y(n)')
+xlabel('n');
+ylabel('y(n)');
+legend('y(n)');
+
+%% c)
+% Set a threshhold variable to mess with and compare to the magnitude of y
+thresh = 0.3;
+threshhold = thresh*max(abs(y));
+
+% Empty array for filling with 1s and 0s
+d = zeros(1,N);
+for n = 1:N
+    if abs(y(n)) > threshhold
+        % If the magintude of y exceeds the threshhold, fill a 1
+        d(n) = 1;
+    end
+end
+
+% Find gets the locations of detected edges where the 1s are
+l = find(d);
+
+% Plotting the stem plot of edge locations
+figure;
+stem(l);
+title('Detected edge locations');
+xlabel('n'); 
+ylabel('l(n)');
+
+
+%% d) 
+% Calculated successive differences between edge locations
+delta_n = zeros(1,length(l)-1);
+for n = 1:length(l)-1
+    delta_n(n) = l(n+1) - l(n);
+end
+
+% Plotting the stem plots of edge locations and differences between edge
+% locations
+figure;
+subplot(2,1,1);
+stem(l);
+title('Detected edge locations');
+xlabel('n'); 
+ylabel('l(n)');
+
+subplot(2,1,2);
+stem(delta_n);
+title('Differences between edge locations');
+xlabel('n'); 
+ylabel('\Delta(n)');
+
+% As you can see in the plot of delta_n, there are approximately 4
+% different heights that represent the differences between edge locations.
+% 
+% Each distinct height represents a different barcode width because it's the
+% distance (difference) between each edge location. Therefore, there are 4
+% different barcode widths in this barcode.
+
+%% e) 
+
+% Okay, so the UPC barcode (12-digit barcode) is delimited by
+% black-white-black unit width at the front and end of the barcode, so we
+% have 6 basic width there.
+% 
+% It also has a black-white-black-white-black unit width in the middle
+% between the 6th and 7th digits of the barcode, so we have an additional 5
+% basic width there.
+%
+% Each digit in the barcode adds to 7 unit width and we have 12 digits, so
+% we have 84 basic width for all of the digits themselves.
+%
+% Adding all of the basic widths together we get 6 + 5 + 84 = 95 basic
+% width for every UPC/12-digit barcode.
+
+%% f) 
+
+% Hold a variable for the valid decode available
+correct_decode = zeros(1,12);
+
+% Try every window of 59 consecutive distances 
+for startIndex = 1:length(delta_n)-58
+    distances = delta_n(startIndex:startIndex+58);
+
+% Sum the total distances across the barcode
+    totalDistance = 0;
+    for j = 1:59
+        totalDistance = totalDistance + distances(j);
+    end
+% Find the basic width by dividing by 95 using part e logic.
+    theta1 = totalDistance / 95;
+
+%% g)
+% Calculate the width of each barcode using the total distance of each
+% width and the basic width and rounding. 
+    widths = zeros(1,59);
+    for j = 1:59
+        widths(j) = round(distances(j) / theta1);
+    end
+
+%% h) 
+% Decode into digits using the decodeUPC builit in function as instructed. 
+    decoded = decodeUPC(widths);
+
+    validDecode = 1;
+    for k = 1:12;
+        % If there isn't a valid decode for a digit, decodeUPC throws a -1
+        % in, so we can check if the decode is valid by checking if any of
+        % the 12 digits have a -1.
+        if decoded(k) == -1;
+            validDecode = 0;
+        end
+    end
+    
+% If the decode is valid, assign the valid decode to a new variable to show
+    if validDecode == 1
+        correct_decode = decoded;
+    end
+end
+    
+%% i)
+% Show the valid decode
+    correct_decode
+% The image has the number 8 82780 45016 5, so we should be good.
+
+% Show the basic width after the for-loop
+    theta1
+
+
+##### SOURCE END #####
+-->
+</body>
+</html>
