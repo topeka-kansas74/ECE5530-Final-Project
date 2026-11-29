@@ -6,11 +6,11 @@
 This HTML was auto-generated from MATLAB code.
 To make changes, update the MATLAB code and republish this document.
       -->
-<title>Final Project - Section 3.1 parts a-i - Sam Bailey</title>
-<meta name="generator" content="MATLAB 25.2">
+<title>Final Project - Section 3.2 - Sam Bailey</title>
+<meta name="generator" content="MATLAB 26.1">
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<meta name="DC.date" content="2026-11-28">
-<meta name="DC.source" content="Final_Project_3_2_a_i.m">
+<meta name="DC.date" content="2026-11-29">
+<meta name="DC.source" content="main.m">
 <style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
 
@@ -76,7 +76,7 @@ table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px soli
 </head>
 <body>
 <div class="content">
-<h1>Final Project - Section 3.1 parts a-i - Sam Bailey</h1>
+<h1>Final Project - Section 3.2 - Sam Bailey</h1>
 <!--introduction-->
 <!--/introduction-->
 <h2>Contents</h2>
@@ -108,6 +108,9 @@ table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px soli
 </li>
 <li>
 <a href="#11">i)</a>
+</li>
+<li>
+<a href="#12">j)</a>
 </li>
 </ul>
 </div>
@@ -149,10 +152,14 @@ title(<span class="string">'y(n)'</span>)
 xlabel(<span class="string">'n'</span>);
 ylabel(<span class="string">'y(n)'</span>);
 legend(<span class="string">'y(n)'</span>);
+<span class="comment">% As you can see the non-zero y values occur where the x</span>
+<span class="comment">% changes, which is like when the barcode changes.</span>
 </pre>
-<img vspace="5" hspace="5" src="Final_Project_3_2_a_i_01.png" alt=""> <h2 id="3">c)</h2>
+<img vspace="5" hspace="5" src="main_01.png" alt=""> <h2 id="3">c)</h2>
 <p>Set a threshhold variable to mess with and compare to the magnitude of y</p>
 <pre class="codeinput">thresh = 0.3;
+<span class="comment">% I can play around with the thresh value, but ultimately went with a value that let</span>
+<span class="comment">% the code compile.</span>
 threshhold = thresh*max(abs(y));
 
 <span class="comment">% Empty array for filling with 1s and 0s</span>
@@ -174,7 +181,7 @@ title(<span class="string">'Detected edge locations'</span>);
 xlabel(<span class="string">'n'</span>);
 ylabel(<span class="string">'l(n)'</span>);
 </pre>
-<img vspace="5" hspace="5" src="Final_Project_3_2_a_i_02.png" alt=""> <h2 id="4">d)</h2>
+<img vspace="5" hspace="5" src="main_02.png" alt=""> <h2 id="4">d)</h2>
 <p>Calculated successive differences between edge locations</p>
 <pre class="codeinput">delta_n = zeros(1,length(l)-1);
 <span class="keyword">for</span> n = 1:length(l)-1
@@ -203,7 +210,7 @@ ylabel(<span class="string">'\Delta(n)'</span>);
 <span class="comment">% distance (difference) between each edge location. Therefore, there are 4</span>
 <span class="comment">% different barcode widths in this barcode.</span>
 </pre>
-<img vspace="5" hspace="5" src="Final_Project_3_2_a_i_03.png" alt=""> <h2 id="5">e)</h2>
+<img vspace="5" hspace="5" src="main_03.png" alt=""> <h2 id="5">e)</h2>
 <pre class="codeinput">
 <span class="comment">% Okay, so the UPC barcode (12-digit barcode) is delimited by</span>
 <span class="comment">% black-white-black unit width at the front and end of the barcode, so we</span>
@@ -245,8 +252,9 @@ correct_decode = zeros(1,12);
     <span class="keyword">end</span>
 </pre>
 <h2 id="9">h)</h2>
-<p>Decode into digits using the decodeUPC builit in function as instructed.</p>
-<pre class="codeinput">    decoded = decodeUPC(widths);
+<p>Decode into digits using the given decodeUPC function as instructed.</p>
+<p>I'm using evalc to prevent ssbeg from the decodeUPC function from being printed to console because it was clogging up my html file pretty heavily.</p>
+<pre class="codeinput">evalc(<span class="string">'decoded = decodeUPC(widths);'</span>);
 
     validDecode = 1;
     <span class="keyword">for</span> k = 1:12;
@@ -259,63 +267,9 @@ correct_decode = zeros(1,12);
     <span class="keyword">end</span>
 
 <span class="comment">% If the decode is valid, assign the valid decode to a new variable to show</span>
-    <span class="keyword">if</span> validDecode == 1
+    <span class="keyword">if</span> validDecode == 1;
         correct_decode = decoded;
     <span class="keyword">end</span>
-</pre>
-<pre class="codeoutput">
-ssbeg =
-
-     2     4     2
-
-</pre>
-<pre class="codeoutput">
-ssbeg =
-
-     4     2     2
-
-</pre>
-<pre class="codeoutput">
-ssbeg =
-
-     2     2     1
-
-</pre>
-<pre class="codeoutput">
-ssbeg =
-
-     2     1     1
-
-</pre>
-<pre class="codeoutput">
-ssbeg =
-
-     1     1     1
-
-</pre>
-<pre class="codeoutput">
-ssbeg =
-
-     1     1     1
-
-</pre>
-<pre class="codeoutput">
-ssbeg =
-
-     1     1     2
-
-</pre>
-<pre class="codeoutput">
-ssbeg =
-
-     1     2     1
-
-</pre>
-<pre class="codeoutput">
-ssbeg =
-
-     2     1     3
-
 </pre>
 <pre class="codeinput">
 <span class="keyword">end</span>
@@ -339,15 +293,123 @@ theta1 =
     8.3789
 
 </pre>
+<h2 id="12">j)</h2>
+<p>So for this one we just need to follow the exact same procedure, but we've got a different image to decode. So we can reuse a lot of the same code from the previous parts, but skip the graphs. I'll simply append most variables with '_j' for diffrentiation.</p>
+<pre class="codeinput">
+<span class="comment">% Read in the barcode</span>
+image_j = imread(<span class="string">'OFFv3.png'</span>);
+
+<span class="comment">% Get the middle row value by finding median and rounding if even number</span>
+middleRow_j = round(size(image_j,1)/2);
+
+<span class="comment">% Fill xn with just the middle row values</span>
+xn_j = double(image_j(middleRow_j,:));
+N_j = length(xn_j);
+
+<span class="comment">% Initialize empty filter output</span>
+y_j = zeros(1,N_j);
+
+<span class="comment">% Run the filter</span>
+<span class="keyword">for</span> n = 2:N_j
+    y_j(n) = xn_j(n) - xn_j(n-1);
+<span class="keyword">end</span>
+
+
+<span class="comment">% Set a threshhold variable to mess with and compare to the magnitude of y</span>
+thresh_j = 0.3;
+threshhold_j = thresh_j*max(abs(y_j));
+
+<span class="comment">% Empty array for filling with 1s and 0s</span>
+d_j = zeros(1,N_j);
+<span class="keyword">for</span> n = 1:N_j
+    <span class="keyword">if</span> abs(y_j(n)) &gt; threshhold_j
+        <span class="comment">% If the magintude of y exceeds the threshhold, fill a 1</span>
+        d_j(n) = 1;
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="comment">% Find gets the locations of detected edges where the 1s are</span>
+l_j = find(d_j);
+
+<span class="comment">% Calculated successive differences between edge locations</span>
+delta_n_j = zeros(1,length(l_j)-1);
+<span class="keyword">for</span> n = 1:length(l_j)-1
+    delta_n_j(n) = l_j(n+1) - l_j(n);
+<span class="keyword">end</span>
+
+<span class="comment">% Hold a variable for the valid decode available</span>
+correct_decode_j = zeros(1,12);
+
+<span class="comment">% Try every window of 59 consecutive distances</span>
+<span class="keyword">for</span> startIndex = 1:length(delta_n_j)-58
+    distances_j = delta_n_j(startIndex:startIndex+58);
+
+    <span class="comment">% Sum the total distances across the barcode</span>
+    totalDistance_j = 0;
+    <span class="keyword">for</span> j = 1:59
+        totalDistance_j = totalDistance_j + distances_j(j);
+    <span class="keyword">end</span>
+    <span class="comment">% Find the basic width by dividing by 95 using part e logic.</span>
+    theta1_j = totalDistance_j / 95;
+
+
+    <span class="comment">% Calculate the width of each barcode using the total distance of each</span>
+    <span class="comment">% width and the basic width and rounding.</span>
+    widths_j = zeros(1,59);
+    <span class="keyword">for</span> j = 1:59
+        widths_j(j) = round(distances_j(j) / theta1_j);
+    <span class="keyword">end</span>
+
+<span class="comment">% Decode into digits using the given decodeUPC function as instructed.</span>
+<span class="comment">%</span>
+<span class="comment">% I'm using evalc to prevent ssbeg from the decodeUPC function from being</span>
+<span class="comment">% printed to console because it was clogging up my html file pretty</span>
+<span class="comment">% heavily.</span>
+evalc(<span class="string">'decoded_j = decodeUPC(widths_j);'</span>);
+
+    validDecode_j = 1;
+    <span class="keyword">for</span> k = 1:12
+        <span class="comment">% If there isn't a valid decode for a digit, decodeUPC throws a -1</span>
+        <span class="comment">% in, so we can check if the decode is valid by checking if any of</span>
+        <span class="comment">% the 12 digits have a -1.</span>
+        <span class="keyword">if</span> decoded_j(k) == -1
+            validDecode_j = 0;
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+
+    <span class="comment">% If the decode is valid, assign the valid decode to a new variable to show</span>
+    <span class="keyword">if</span> validDecode_j == 1
+        correct_decode_j = decoded_j;
+    <span class="keyword">end</span>
+
+<span class="keyword">end</span>
+
+<span class="comment">% Show the valid decode</span>
+correct_decode_j
+
+<span class="comment">% Show the basic width after the for-loop</span>
+theta1_j
+</pre>
+<pre class="codeoutput">
+correct_decode_j =
+
+     0     4     6     5     0     0     7     0     3     1     9     5
+
+
+theta1_j =
+
+    2.8000
+
+</pre>
 <p class="footer">
 <br>
-<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2025b</a>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2026a</a>
 <br>
 </p>
 </div>
 <!--
 ##### SOURCE BEGIN #####
-%% Final Project - Section 3.1 parts a-i - Sam Bailey
+%% Final Project - Section 3.2 - Sam Bailey
 
 %% a)
 % Read in the barcode
@@ -387,10 +449,14 @@ title('y(n)')
 xlabel('n');
 ylabel('y(n)');
 legend('y(n)');
+% As you can see the non-zero y values occur where the x 
+% changes, which is like when the barcode changes.
 
 %% c)
 % Set a threshhold variable to mess with and compare to the magnitude of y
 thresh = 0.3;
+% I can play around with the thresh value, but ultimately went with a value that let
+% the code compile.
 threshhold = thresh*max(abs(y));
 
 % Empty array for filling with 1s and 0s
@@ -484,8 +550,12 @@ for startIndex = 1:length(delta_n)-58
     end
 
 %% h) 
-% Decode into digits using the decodeUPC builit in function as instructed. 
-    decoded = decodeUPC(widths);
+% Decode into digits using the given decodeUPC function as instructed. 
+%
+% I'm using evalc to prevent ssbeg from the decodeUPC function from being
+% printed to console because it was clogging up my html file pretty
+% heavily.
+evalc('decoded = decodeUPC(widths);');
 
     validDecode = 1;
     for k = 1:12;
@@ -498,7 +568,7 @@ for startIndex = 1:length(delta_n)-58
     end
     
 % If the decode is valid, assign the valid decode to a new variable to show
-    if validDecode == 1
+    if validDecode == 1;
         correct_decode = decoded;
     end
 end
@@ -511,6 +581,105 @@ end
 % Show the basic width after the for-loop
     theta1
 
+%% j)
+% So for this one we just need to follow the exact same procedure, but
+% we've got a different image to decode. So we can reuse a lot of the same
+% code from the previous parts, but skip the graphs. I'll simply append
+% most variables with '_j' for diffrentiation. 
+
+% Read in the barcode
+image_j = imread('OFFv3.png');
+
+% Get the middle row value by finding median and rounding if even number
+middleRow_j = round(size(image_j,1)/2);
+
+% Fill xn with just the middle row values
+xn_j = double(image_j(middleRow_j,:));
+N_j = length(xn_j);
+
+% Initialize empty filter output
+y_j = zeros(1,N_j);
+
+% Run the filter
+for n = 2:N_j
+    y_j(n) = xn_j(n) - xn_j(n-1);
+end
+
+
+% Set a threshhold variable to mess with and compare to the magnitude of y
+thresh_j = 0.3;
+threshhold_j = thresh_j*max(abs(y_j));
+
+% Empty array for filling with 1s and 0s
+d_j = zeros(1,N_j);
+for n = 1:N_j
+    if abs(y_j(n)) > threshhold_j
+        % If the magintude of y exceeds the threshhold, fill a 1
+        d_j(n) = 1;
+    end
+end
+
+% Find gets the locations of detected edges where the 1s are
+l_j = find(d_j);
+
+% Calculated successive differences between edge locations
+delta_n_j = zeros(1,length(l_j)-1);
+for n = 1:length(l_j)-1
+    delta_n_j(n) = l_j(n+1) - l_j(n);
+end
+
+% Hold a variable for the valid decode available
+correct_decode_j = zeros(1,12);
+
+% Try every window of 59 consecutive distances 
+for startIndex = 1:length(delta_n_j)-58
+    distances_j = delta_n_j(startIndex:startIndex+58);
+
+    % Sum the total distances across the barcode
+    totalDistance_j = 0;
+    for j = 1:59
+        totalDistance_j = totalDistance_j + distances_j(j);
+    end
+    % Find the basic width by dividing by 95 using part e logic.
+    theta1_j = totalDistance_j / 95;
+
+
+    % Calculate the width of each barcode using the total distance of each
+    % width and the basic width and rounding. 
+    widths_j = zeros(1,59);
+    for j = 1:59
+        widths_j(j) = round(distances_j(j) / theta1_j);
+    end
+
+% Decode into digits using the given decodeUPC function as instructed. 
+%
+% I'm using evalc to prevent ssbeg from the decodeUPC function from being
+% printed to console because it was clogging up my html file pretty
+% heavily.
+evalc('decoded_j = decodeUPC(widths_j);');
+
+    validDecode_j = 1;
+    for k = 1:12
+        % If there isn't a valid decode for a digit, decodeUPC throws a -1
+        % in, so we can check if the decode is valid by checking if any of
+        % the 12 digits have a -1.
+        if decoded_j(k) == -1
+            validDecode_j = 0;
+        end
+    end
+
+    % If the decode is valid, assign the valid decode to a new variable to show
+    if validDecode_j == 1
+        correct_decode_j = decoded_j;
+    end
+
+end
+
+% Show the valid decode
+correct_decode_j
+
+% Show the basic width after the for-loop
+theta1_j
 
 ##### SOURCE END #####
 -->
