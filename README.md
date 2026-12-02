@@ -44,5 +44,3 @@ Each exercise folder has a `README.txt` with its specific files and run instruct
 ## Project materials
 
 The exercise folders contain the MATLAB scripts, input data, published HTML, and figures used in this project. The project poster presents the methods and results visually.
-
-The `firfilt.m` function and the lab data and decoder are associated with the DSP First lab materials. The relevant labs are P-09, *Sampling, Convolution, and FIR Filtering*, and P-10, *Edge Detection in Images: UPC Decoding*.
